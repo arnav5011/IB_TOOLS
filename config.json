@@ -1,0 +1,26 @@
+{
+    "input_config": {
+        "data_source": "yfinance",
+        "company": "AAPL",
+        "yfinance_override": {
+            "interest_rate": 0.05,
+            "risk_free_rate": 0.045,
+            "market_risk_premium": 5,
+            "market_cap": null,
+            "share_price": null,
+            "shares_outstanding": null,
+            "beta": null
+        }
+    },
+    "dcf_config": {
+        "cash_flow_type": "FCFF",
+        "discount_rate_type": "WACC",
+        "terminal_value_method": "perpetuity",
+        "perpetuity_growth_rate": 0.025,
+        "exit_multiple": 10,
+        "projection_years": 5,
+        "stopping_condition": "FCF_growth_below_threshold",
+        "FCF_growth_threshold": 0.01,
+        "revenue_projection_method": "CAGR"
+    }
+}
