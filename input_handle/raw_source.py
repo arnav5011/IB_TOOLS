@@ -24,21 +24,6 @@ class DataSource(ABC):
 
     @property
     @abstractmethod
-    def quarterly_balance_sheet(self):
-        pass
-
-    @property
-    @abstractmethod
-    def quarterly_cash_flow(self):
-        pass
-
-    @property
-    @abstractmethod
-    def quarterly_income_statement(self):
-        pass
-
-    @property
-    @abstractmethod
     def market_cap(self):
         pass
 
@@ -98,21 +83,15 @@ class YfData(DataSource):
         self._cash_flow_statement = self.company.cash_flow
         self._income_statement = self.company.income_stmt
 
-        # Quarterly Financial Statements
-        self._quarterly_balance_sheet = self.company.quarterly_balance_sheet
-        self._quarterly_cash_flow = self.company.quarterly_cash_flow
-        self._quarterly_income_statement = self.company.quarterly_income_stmt
 
         # yfinance info
         info = self.company.info
-        print(info["marketCap"])
         # Market data - try to get from yfinance, else from overrides        
         market_cap = overrides["market_cap"] if overrides["market_cap"] is not None else info.get("marketCap", None)
         
         if market_cap is None:
             raise ValueError("Market Cap not found in yfinance data or overrides")
         self._market_cap = market_cap
-
         share_price = overrides["share_price"] if overrides["share_price"] is not None else info.get("currentPrice", None)
         if share_price is None:
             raise ValueError("Share Price not found in yfinance data or overrides")
@@ -156,17 +135,6 @@ class YfData(DataSource):
     def income_statement(self):
         return self._income_statement
     
-    @property
-    def quarterly_balance_sheet(self):
-        return self._quarterly_balance_sheet
-    
-    @property
-    def quarterly_cash_flow(self):
-        return self._quarterly_cash_flow
-    
-    @property
-    def quarterly_income_statement(self):
-        return self._quarterly_income_statement
     
     @property
     def market_cap(self):

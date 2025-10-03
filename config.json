@@ -1,26 +1,33 @@
 {
     "input_config": {
         "data_source": "yfinance",
-        "company": "AAPL",
+        "company": "MSFT",
         "yfinance_override": {
             "interest_rate": 0.05,
             "risk_free_rate": 0.045,
-            "market_risk_premium": 5,
+            "market_risk_premium": 0.05,
             "market_cap": null,
             "share_price": null,
             "shares_outstanding": null,
-            "beta": null
-        }
-    },
+            "beta": 1.08
+            }
+        },
     "dcf_config": {
-        "cash_flow_type": "FCFF",
+        "free_cash_flow_model": "FCFF",
         "discount_rate_type": "WACC",
+        "discount_rate_override": {
+            "Y/N": "Y",
+            "discount_rate": 0.09
+        },
         "terminal_value_method": "perpetuity",
-        "perpetuity_growth_rate": 0.025,
-        "exit_multiple": 10,
+        "perpetuity_growth_rate": 0.04,
         "projection_years": 5,
         "stopping_condition": "FCF_growth_below_threshold",
         "FCF_growth_threshold": 0.01,
-        "revenue_projection_method": "CAGR"
-    }
+        "revenue_projection_method": "CAGR",
+        "terminal_value_type": "perpetuity",
+        "depreciation_amortization_projection_method": "Average",
+        "capex_projection_method": "Average",
+        "nwc_change_projection_method": "Average"
+        }
 }
